@@ -12,12 +12,12 @@ export const epics = [
     dates: { pt: '2013 - 2016', en: '2013 - 2016' },
     labels: ['Education'],
     description: {
-      pt: ['Licenciatura em Gestão Hoteleira na Universidade Europeia, em Lisboa.', 'Programa Erasmus na Universidad Europea de Canarias.'],
-      en: ["Bachelor's Degree in Hotel Management, Universidade Europeia, Lisbon.", 'Erasmus Programme at Universidad Europea de Canarias.'],
+      pt: ['Licenciatura em Gestão Hoteleira na Universidade Europeia, em Lisboa.', 'Programa Erasmus em 2015 na Universidad Europea de Canarias, em Tenerife.'],
+      en: ["Bachelor's Degree in Hotel Management, Universidade Europeia, Lisbon.", 'Erasmus Programme in 2015 at Universidad Europea de Canarias, Tenerife.'],
     },
     children: [
       { key: 'MR-7', type: 'task', status: 'done', title: { pt: 'Licenciatura concluída', en: 'Degree completed' }, description: { pt: 'Universidade Europeia, Lisboa (2013 - 2016).', en: 'Universidade Europeia, Lisbon (2013 - 2016).' } },
-      { key: 'MR-8', type: 'task', status: 'done', title: { pt: 'Programa Erasmus', en: 'Erasmus Programme' }, description: { pt: 'Universidad Europea de Canarias.', en: 'Universidad Europea de Canarias.' } },
+      { key: 'MR-8', type: 'task', status: 'done', title: { pt: 'Programa Erasmus (2015)', en: 'Erasmus Programme (2015)' }, description: { pt: 'Universidad Europea de Canarias, em Tenerife (2015).', en: 'Universidad Europea de Canarias, Tenerife (2015).' } },
     ],
   },
   {
@@ -236,7 +236,7 @@ export const releases = [
     ] },
   { name: 'IBM (Coursera)', status: 'released', items: [{ title: 'Introduction to Data Analytics' }] },
   { name: { pt: 'Licenciatura em Gestão Hoteleira', en: "Bachelor's in Hotel Management" }, status: 'released', date: { pt: '2016', en: '2016' },
-    items: [{ title: { pt: 'Universidade Europeia, Lisboa · Erasmus na Universidad Europea de Canarias', en: 'Universidade Europeia, Lisbon · Erasmus at Universidad Europea de Canarias' } }], issue: 'MR-1' },
+    items: [{ title: { pt: 'Universidade Europeia, Lisboa · Erasmus em 2015 na Universidad Europea de Canarias, Tenerife', en: 'Universidade Europeia, Lisbon · Erasmus in 2015 at Universidad Europea de Canarias, Tenerife' } }], issue: 'MR-1' },
   { name: { pt: 'Outros', en: 'Other' }, status: 'released',
     items: [{ title: { pt: 'Gestão e Organização de Eventos', en: 'Event Management & Organisation' } }, { title: { pt: 'LinkedIn Learning: outros cursos e workshops', en: 'LinkedIn Learning: other courses and workshops' } }] },
 ];
