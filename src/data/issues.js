@@ -37,6 +37,9 @@ export const epics = [
       { key: 'MR-10', type: 'story', status: 'done', labels: ['Coaching'],
         title: { pt: 'Formação de equipas de front office', en: 'Front office team training' },
         description: { pt: 'Formei equipas de front office segundo os padrões de auditoria da marca e coordenei uma equipa de estagiários no Ritz-Carlton Penha Longa, incluindo cross-training no Ritz-Carlton Budapeste.', en: 'Trained front office teams to brand audit standards and coordinated a team of trainees at Ritz-Carlton Penha Longa, including cross-training at Ritz-Carlton Budapest.' } },
+      { key: 'MR-37', type: 'story', status: 'done', labels: ['Stakeholders'],
+        title: { pt: 'Estadias VIP e high profile', en: 'VIP and high-profile stays' },
+        description: { pt: 'Organizei estadias de celebridades e hóspedes high profile, com serviço totalmente personalizado segundo os standards da marca.', en: 'Organised stays for celebrities and high-profile guests, with fully personalised service to brand standards.' } },
     ],
   },
   {
@@ -58,6 +61,9 @@ export const epics = [
       { key: 'MR-12', type: 'story', status: 'done', labels: ['Processes'],
         title: { pt: 'Melhorias aos processos de serviço', en: 'Service process improvements' },
         description: { pt: 'Identifiquei e propus melhorias aos processos de serviço, contribuindo para uma experiência do hóspede mais escalável e consistente.', en: 'Identified and proposed improvements to service processes, contributing to a more scalable and consistent guest experience.' } },
+      { key: 'MR-36', type: 'task', status: 'done', labels: ['Processes'],
+        title: { pt: 'Agenda e tarefas da equipa de manutenção', en: 'Maintenance team schedule and tasks' },
+        description: { pt: 'Fui responsável pela agenda e pelas tarefas da equipa de manutenção e pela comunicação com os proprietários sobre os problemas a resolver.', en: 'Managed the maintenance team schedule and tasks, and kept property hosts informed about the issues being resolved.' } },
     ],
   },
   {
@@ -65,7 +71,7 @@ export const epics = [
     title: { pt: 'Vodafone Business · Account Manager (B2B)', en: 'Vodafone Business · Account Manager (B2B)' },
     org: { pt: 'Vodafone Business', en: 'Vodafone Business' },
     dates: { pt: 'Jan 2021 - Dez 2023', en: 'Jan 2021 - Dec 2023' },
-    labels: ['Stakeholders', 'Clients'],
+    labels: ['Sales', 'Stakeholders', 'Clients'],
     description: {
       pt: ['Account Manager B2B com uma carteira de ~200 PME.'],
       en: ['B2B Account Manager for a portfolio of ~200 SMEs.'],
@@ -81,6 +87,12 @@ export const epics = [
       { key: 'MR-15', type: 'story', status: 'done', labels: ['Stakeholders', 'Requirements'],
         title: { pt: 'Propostas para setor privado e público', en: 'Proposals for private and public sector' },
         description: { pt: 'Preparei propostas à medida para clientes privados e do setor público, incluindo câmaras municipais, a trabalhar com os seus responsáveis técnicos.', en: 'Prepared tailored proposals for private and public-sector clients, including municipal councils, working with their technical stakeholders.' } },
+      { key: 'MR-34', type: 'story', status: 'done', labels: ['Sales'],
+        title: { pt: 'Angariação de novos clientes', en: 'New client acquisition' },
+        description: { pt: 'Angariei novos clientes com prospeção outbound e propostas à medida, alargando continuamente a carteira.', en: 'Acquired new clients through outbound prospecting and tailored proposals, continuously expanding the portfolio.' } },
+      { key: 'MR-35', type: 'task', status: 'done', labels: ['Clients'],
+        title: { pt: 'Acompanhamento dedicado e reclamações', en: 'Dedicated follow-up and complaints' },
+        description: { pt: 'Fiz o acompanhamento dedicado dos clientes da carteira e geri reclamações até à resolução.', en: 'Provided dedicated follow-up to portfolio clients and handled complaints through to resolution.' } },
     ],
   },
   {
@@ -88,7 +100,7 @@ export const epics = [
     title: { pt: 'DIG-IN · Business Developer Associate', en: 'DIG-IN · Business Developer Associate' },
     org: { pt: 'DIG-IN', en: 'DIG-IN' },
     dates: { pt: 'Jan 2024 - Jun 2025', en: 'Jan 2024 - Jun 2025' },
-    labels: ['Clients', 'Data'],
+    labels: ['Sales', 'Clients', 'Data'],
     description: {
       pt: ['SaaS de market intelligence para HoReCa, com cobertura na Europa e no Brasil.'],
       en: ['HoReCa market intelligence SaaS covering Europe and Brazil.'],
@@ -100,6 +112,12 @@ export const epics = [
       { key: 'MR-17', type: 'story', status: 'done', labels: ['Stakeholders', 'Data'],
         title: { pt: 'Propostas, reuniões e campanhas', en: 'Proposals, meetings and campaigns' },
         description: { pt: 'Construí propostas à medida, coordenei reuniões com clientes e apoiei campanhas de marketing estratégicas com dados.', en: 'Built tailored proposals, coordinated client meetings and supported strategic marketing campaigns with data.' } },
+      { key: 'MR-32', type: 'story', status: 'done', labels: ['Sales', 'Stakeholders'],
+        title: { pt: 'Apresentar soluções a equipas de marketing e insights', en: 'Presenting solutions to marketing and insights teams' },
+        description: { pt: 'Apresentei as capacidades e soluções da DIG-IN a equipas de marketing e insights, e identifiquei oportunidades em que dados e comunicação apoiam os objetivos da marca.', en: "Presented DIG-IN's capabilities and solutions to marketing and insights teams, identifying opportunities where data and communication support brand goals." } },
+      { key: 'MR-33', type: 'task', status: 'done', labels: ['Stakeholders'],
+        title: { pt: 'Alinhamento entre equipas internas e clientes', en: 'Alignment between internal teams and clients' },
+        description: { pt: 'Acompanhei parcerias e mantive o alinhamento entre as equipas internas e os clientes.', en: 'Followed up partnerships and kept internal teams and clients aligned.' } },
       { key: 'MR-18', type: 'milestone', status: 'done', labels: [],
         title: { pt: 'Promoção a Business Development Manager', en: 'Promoted to Business Development Manager' },
         description: { pt: 'Promovida a Business Development Manager ao fim de 17 meses.', en: 'Promoted to Business Development Manager after 17 months.' } },
@@ -110,11 +128,11 @@ export const epics = [
     title: { pt: 'DIG-IN · Business Development Manager', en: 'DIG-IN · Business Development Manager' },
     org: { pt: 'DIG-IN', en: 'DIG-IN' },
     dates: { pt: 'Jun 2025 - Presente', en: 'Jun 2025 - Present' },
-    labels: ['Delivery', 'Requirements', 'Stakeholders'],
+    labels: ['Delivery', 'Product', 'Sales', 'Stakeholders'],
     team: ['Tech', 'Marketing', 'Data', 'Support'],
     description: {
-      pt: ['SaaS de market intelligence para HoReCa, com cobertura na Europa e no Brasil. Giro projetos de cliente desde o briefing até à entrega e defini requisitos e prioridades para as plataformas internas da equipa.'],
-      en: ['HoReCa market intelligence SaaS covering Europe and Brazil. I run client projects from brief to hand-off and defined requirements and priorities for the internal platforms my team runs on.'],
+      pt: ['SaaS de market intelligence para HoReCa, com cobertura na Europa e no Brasil. Giro projetos de cliente desde o briefing até à entrega, faço o papel de product manager nos pilotos de dados e defini requisitos e prioridades para as plataformas internas da equipa. Em paralelo, continuo a vender: acompanho o ciclo de venda completo, do primeiro contacto ao fecho.'],
+      en: ['HoReCa market intelligence SaaS covering Europe and Brazil. I manage client projects from brief to hand-off, act as product manager on data pilots, and defined requirements and priorities for the internal platforms my team runs on. Alongside this, I still sell, owning the full sales cycle from first contact to close.'],
     },
     children: [
       { key: 'MR-19', type: 'story', status: 'inprogress', labels: ['Delivery', 'Requirements'],
@@ -139,12 +157,31 @@ export const epics = [
       { key: 'MR-25', type: 'task', status: 'inprogress', labels: ['Clients', 'Coaching'],
         title: { pt: '~80 contas B2B e pipeline de 60+ oportunidades', en: '~80 B2B accounts and a 60+ opportunity pipeline' },
         description: { pt: 'Em paralelo com a entrega, giro ~80 contas B2B ativas e um pipeline de 60+ oportunidades; acompanho colegas mais juniores e represento a empresa em reuniões-chave com clientes.', en: 'Alongside delivery, manage ~80 active B2B accounts and a 60+ opportunity pipeline; coach junior colleagues and represent the company in key client meetings.' } },
+      { key: 'MR-27', type: 'story', status: 'inprogress', labels: ['Sales', 'Clients'],
+        title: { pt: 'Ciclo de venda completo', en: 'End-to-end sales cycle' },
+        description: { pt: 'Vendo a marcas de FMCG e grupos de restauração e acompanho o ciclo completo: prospeção, discovery, demo, definição do piloto, proposta e fecho. As minhas vendas cresceram 122,9% de 2024 para 2025 e 48,8% em 2026 face ao mesmo período de 2025 (dados até junho).', en: 'Sell to FMCG brands and restaurant groups, owning the full cycle from prospecting and discovery to demo, pilot scoping, proposal and close. My sales grew 122.9% from 2024 to 2025, and 48.8% in 2026 versus the same period of 2025 (data to June).' } },
+      { key: 'MR-28', type: 'story', status: 'inprogress', labels: ['Product', 'Data', 'Requirements'],
+        title: { pt: 'Pilotos de dados, no papel de product manager', en: 'Data pilots, in a product manager role' },
+        description: { pt: 'Nos pilotos de dados, defino o âmbito com o cliente, passo os requisitos à equipa de dados, acompanho e valido a construção e apresento os resultados e os próximos passos. Por vezes construo eu própria o piloto, com ferramentas de IA e bases de dados.', en: 'On data pilots, I define the scope with the client, hand the requirements to the data team, track and validate the build, and present the results and next steps. Sometimes I build the pilot myself, using AI tools and databases.' } },
+      { key: 'MR-29', type: 'task', status: 'inprogress', labels: ['Sales', 'Data'],
+        title: { pt: 'Casos comerciais com dados de mercado', en: 'Commercial cases built on market data' },
+        description: { pt: 'Transformo dados de mercado em casos comerciais à medida: mostro aos clientes onde crescer, que outlets trabalhar e como se comparam com a concorrência.', en: 'Translate market data into tailored commercial cases, showing clients where to grow, which outlets to target and how they compare to competitors.' } },
+      { key: 'MR-30', type: 'task', status: 'inprogress', labels: ['Stakeholders', 'Sales'],
+        title: { pt: 'Reuniões com clientes e equipas internas', en: 'Meetings with clients and internal teams' },
+        description: { pt: 'Participo em reuniões estratégicas, processos de venda e negociações, e faço a ponte entre os clientes e as equipas internas.', en: 'Take part in strategic meetings, sales processes and negotiations, and bridge clients and internal teams.' } },
+      { key: 'MR-31', type: 'task', status: 'inprogress', labels: ['Sales'],
+        title: { pt: 'Qualificação de oportunidades com MEDDICC', en: 'Opportunity qualification with MEDDICC' },
+        description: { pt: 'Qualifico e acompanho oportunidades com MEDDIC/MEDDICC.', en: 'Qualify and manage opportunities with MEDDIC/MEDDICC.' } },
       { key: 'MR-26', type: 'task', status: 'todo', labels: [], cta: true,
         title: { pt: 'Próximo projeto: na sua equipa', en: 'Next project: on your team' },
         description: { pt: 'Procuro uma função de Project ou Product Management. Se este ticket é seu, crie um pedido e falamos.', en: "I'm looking for a Project or Product Management role. If this ticket is yours, create a request and let's talk." } },
     ],
   },
 ];
+
+// Display order for the current role: PM work first, then sales.
+const ORDER = { 'MR-6': ['MR-19', 'MR-28', 'MR-20', 'MR-21', 'MR-24', 'MR-22', 'MR-23', 'MR-27', 'MR-29', 'MR-30', 'MR-31', 'MR-25', 'MR-26'] };
+epics.forEach(e => { const o = ORDER[e.key]; if (o) e.children.sort((x, y) => o.indexOf(x.key) - o.indexOf(y.key)); });
 
 // Flat list of every work item, with parent key on children.
 export const allIssues = epics.flatMap(e => [e, ...e.children.map(c => ({ ...c, parent: e.key }))]);
@@ -159,6 +196,8 @@ export const stats = [
 ];
 
 export const commercial = [
+  { value: '+122,9%', label: { pt: 'nas minhas vendas, 2024→2025', en: 'in my sales, 2024→2025' }, source: 'MR-27' },
+  { value: '+48,8%', label: { pt: 'nas minhas vendas em 2026 vs. 2025 (até junho)', en: 'in my sales, 2026 vs 2025 (to June)' }, source: 'MR-27' },
   { value: '~80', label: { pt: 'contas B2B ativas', en: 'active B2B accounts' }, source: 'MR-25' },
   { value: '60+', label: { pt: 'oportunidades em pipeline', en: 'opportunities in pipeline' }, source: 'MR-25' },
   { value: '~30%', label: { pt: 'crescimento de faturação (Vodafone)', en: 'billing growth (Vodafone)' }, source: 'MR-13' },
@@ -188,8 +227,8 @@ export const activity = [
 ];
 
 export const skills = {
-  pt: ['Coordenação de projetos e entregas', 'Requisitos e priorização', 'Gestão de prazos e dependências', 'Gestão de stakeholders e clientes', 'Colaboração com equipas multidisciplinares', 'Desenho de processos e ferramentas internas', 'Coaching e apoio à equipa', 'Workflows com IA e automação'],
-  en: ['Project & Delivery Coordination', 'Requirements & Prioritisation', 'Timeline & Dependency Tracking', 'Stakeholder & Client Management', 'Cross-functional Collaboration', 'Process & Internal Tool Design', 'Coaching & Team Support', 'AI-assisted Workflows & Automation'],
+  pt: ['Coordenação de projetos e entregas', 'Requisitos e priorização', 'Gestão de prazos e dependências', 'Gestão de stakeholders e clientes', 'Colaboração com equipas multidisciplinares', 'Desenho de processos e ferramentas internas', 'Coaching e apoio à equipa', 'Workflows com IA e automação', 'Vendas B2B e negociação'],
+  en: ['Project & Delivery Coordination', 'Requirements & Prioritisation', 'Timeline & Dependency Tracking', 'Stakeholder & Client Management', 'Cross-functional Collaboration', 'Process & Internal Tool Design', 'Coaching & Team Support', 'AI-assisted Workflows & Automation', 'B2B Sales & Negotiation'],
 };
 
 export const languages = {

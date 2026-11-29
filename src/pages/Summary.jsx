@@ -84,7 +84,7 @@ export default function Summary() {
           </div>
           <div className="mt-5 pt-4 border-t border-border">
             <p className="text-xs font-semibold uppercase text-subtle mb-2">{t.commercial}</p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {commercial.map((c, i) => (
                 <div key={i}>
                   <p className="text-lg font-semibold text-text">{c.value}</p>

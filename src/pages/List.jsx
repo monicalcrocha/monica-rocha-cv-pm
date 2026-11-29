@@ -54,7 +54,7 @@ export default function List() {
       </div>
       <p className="text-xs text-subtle mt-2">{t.jqlHelp}</p>
       <div className="flex flex-wrap gap-2 mt-3">
-        {['status = done', 'status = inprogress', 'type = epic', 'label = Requirements', 'label = Stakeholders'].map(ex => (
+        {['status = done', 'status = inprogress', 'type = epic', 'label = Sales', 'label = Product', 'label = Requirements'].map(ex => (
           <button key={ex} onClick={() => update(ex)} className="font-mono text-xs px-2 py-1 rounded border border-border text-subtle hover:bg-neutralHover">{ex}</button>
         ))}
       </div>
