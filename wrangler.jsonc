@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monica-rocha-cv-pm",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Forms are handled by the sales CV Worker (it holds the Turnstile secret and the email binding).
+  "services": [{ "binding": "CV", "service": "monica-rocha-cv" }],
+  "routes": [{ "pattern": "monica-rocha-cv-pm.mrocha.io", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
