@@ -72,6 +72,25 @@ function SearchBox() {
   );
 }
 
+const HINT_KEY = 'pm-contact-hint';
+
+// Onboarding-style callout pointing at the Create button, shown once per session.
+function ContactHint({ visible, onCta, onClose }) {
+  const { t } = useLanguage();
+  if (!visible) return null;
+  return (
+    <div role="dialog" aria-labelledby="hint-title" className="absolute right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 top-11 w-72 z-40 rounded-lg bg-epic text-white shadow-overlay p-4">
+      <span className="absolute -top-1.5 right-6 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 w-3 h-3 rotate-45 bg-epic" aria-hidden="true" />
+      <p id="hint-title" className="font-semibold">{t.hintTitle}</p>
+      <p className="text-sm mt-1 text-white/90 leading-snug">{t.hintText}</p>
+      <div className="flex justify-end gap-2 mt-3">
+        <button onClick={onClose} className="h-8 px-3 rounded text-sm font-medium hover:bg-white/15">{t.hintLater}</button>
+        <button onClick={onCta} className="h-8 px-3 rounded text-sm font-medium bg-white text-epic hover:bg-white/90">{t.hintCta}</button>
+      </div>
+    </div>
+  );
+}
+
 function LangToggle() {
   const { language, setLanguage, t } = useLanguage();
   return (
@@ -126,6 +145,16 @@ export default function Layout() {
   const [drawer, setDrawer] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [hint, setHint] = useState(false);
+  const dismissHint = () => { setHint(false); try { sessionStorage.setItem(HINT_KEY, '1'); } catch { /* storage unavailable */ } };
+  useEffect(() => {
+    let seen = false;
+    try { seen = sessionStorage.getItem(HINT_KEY) === '1'; } catch { /* storage unavailable */ }
+    if (seen) return;
+    const id = setTimeout(() => setHint(true), 4000);
+    return () => clearTimeout(id);
+  }, []);
+  const openCreate = () => { dismissHint(); setCreating(true); };
   const { pathname } = useLocation();
   const selected = params.get('selectedIssue');
   const closeIssue = () => { const p = new URLSearchParams(params); p.delete('selectedIssue'); setParams(p); };
@@ -133,7 +162,7 @@ export default function Layout() {
 
   useEffect(() => { setDrawer(false); }, [pathname]);
   useEffect(() => {
-    const open = () => setCreating(true);
+    const open = () => { setHint(false); setCreating(true); };
     window.addEventListener('open-create', open);
     return () => window.removeEventListener('open-create', open);
   }, []);
@@ -148,9 +177,12 @@ export default function Layout() {
         <Logo />
         <div className="flex-1 flex items-center justify-center gap-2 min-w-0 px-2">
           <SearchBox />
-          <button onClick={() => setCreating(true)} className="h-8 px-3 rounded bg-brand hover:bg-brandHover text-white text-sm font-medium inline-flex items-center gap-1 flex-shrink-0">
-            <Plus className="w-4 h-4" aria-hidden="true" /><span className="hidden sm:inline">{t.create}</span><span className="sr-only sm:hidden">{t.create}</span>
-          </button>
+          <div className="relative flex-shrink-0">
+            <button onClick={openCreate} className={`h-8 px-3 rounded bg-brand hover:bg-brandHover text-white text-sm font-medium inline-flex items-center gap-1 ${hint ? 'ring-2 ring-epic ring-offset-2' : ''}`}>
+              <Plus className="w-4 h-4" aria-hidden="true" /><span className="hidden sm:inline">{t.create}</span><span className="sr-only sm:hidden">{t.create}</span>
+            </button>
+            <ContactHint visible={hint && !creating} onCta={openCreate} onClose={dismissHint} />
+          </div>
         </div>
         <LangToggle />
         <Avatar size={28} className="hidden sm:block" />

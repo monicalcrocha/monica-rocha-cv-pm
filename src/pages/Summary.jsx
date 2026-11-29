@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
-import { CircleCheck, Users, Layers, TrendingUp, Mail, Linkedin, Github, MapPin } from 'lucide-react';
+import { CircleCheck, Users, Layers, TrendingUp, Mail, Linkedin, Github, MapPin, Bot, Workflow, LayoutDashboard, CalendarRange, Contact, FileUser, Wallet, Globe } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
-import { allIssues, epics, stats, commercial, workload, activity, skills, languages, findIssue } from '@/data/issues';
+import { allIssues, epics, stats, commercial, built, activity, skills, languages, findIssue } from '@/data/issues';
 import { Card, Avatar, TypeIcon, Lozenge, IssueLink, Label } from '@/components/ui';
 
 const ICONS = { check: CircleCheck, users: Users, layers: Layers, trend: TrendingUp };
+const BUILT_ICONS = { bot: Bot, workflow: Workflow, dashboard: LayoutDashboard, calendar: CalendarRange, crm: Contact, cv: FileUser, wallet: Wallet, globe: Globe };
 const STATUS_COLORS = { done: '#22A06B', inprogress: '#1D7AFC', todo: '#8590A2' };
 
 function Donut() {
@@ -54,7 +55,11 @@ export default function Summary() {
               <span className="w-9 h-9 rounded-full bg-neutralHover flex items-center justify-center flex-shrink-0"><Icon className="w-4 h-4 text-subtle" aria-hidden="true" /></span>
               <div className="min-w-0">
                 <p className="text-base font-semibold text-text">{s.value} <span className="font-normal">{tx(s.label)}</span></p>
-                <p className="text-xs text-subtle mt-0.5">{s.source.split(' · ').map((k, j) => <span key={k}>{j > 0 && ' · '}<IssueLink issueKey={k} className="hover:underline">{k}</IssueLink></span>)}</p>
+                <p className="text-xs text-subtle mt-0.5">
+                  {s.anchor
+                    ? <a href={`#${s.anchor}`} className="hover:underline">{t.built} ↓</a>
+                    : s.source.split(' · ').map((k, j) => <span key={k}>{j > 0 && ' · '}<IssueLink issueKey={k} className="hover:underline">{k}</IssueLink></span>)}
+                </p>
               </div>
             </div>
           );
@@ -76,6 +81,17 @@ export default function Summary() {
             <a href="mailto:monica.lc.rocha@gmail.com" className="inline-flex items-center gap-1.5 text-brand hover:underline"><Mail className="w-4 h-4" aria-hidden="true" />Email</a>
             <a href="https://www.linkedin.com/in/m%C3%B3nica-rocha-baa19780/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline"><Linkedin className="w-4 h-4" aria-hidden="true" />LinkedIn</a>
             <a href="https://github.com/monicalcrocha" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline"><Github className="w-4 h-4" aria-hidden="true" />GitHub</a>
+          </div>
+          <div className="mt-5 pt-4 border-t border-border">
+            <p className="text-xs font-semibold uppercase text-subtle mb-2">{t.commercial}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {commercial.map((c, i) => (
+                <div key={i}>
+                  <p className="text-lg font-semibold text-text">{c.value}</p>
+                  <p className="text-xs text-subtle">{tx(c.label)}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </Card>
 
@@ -107,29 +123,25 @@ export default function Summary() {
           </ul>
         </Card>
 
-        <Card title={t.workload} sub={t.workloadSub}>
-          <ul className="space-y-3">
-            {workload.map((w, i) => (
-              <li key={i} className="grid grid-cols-[90px_1fr_auto] items-center gap-3 text-sm">
-                <span className="text-text">{tx(w.team)}</span>
-                <span className="h-2 rounded-full bg-neutralHover overflow-hidden" aria-hidden="true">
-                  {w.people && <span className="block h-full bg-[#1D7AFC] rounded-full" style={{ width: `${(w.people / 4) * 100}%` }} />}
-                </span>
-                <span className="text-subtle text-xs whitespace-nowrap">{w.people ? `${w.people} ${t.people}` : t.perProject}</span>
-              </li>
-            ))}
+        <Card title={t.built} sub={t.builtSub} className="scroll-mt-20" id="built">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {built.map((b, i) => {
+              const Icon = BUILT_ICONS[b.icon];
+              return (
+                <li key={i} className="flex items-start gap-2.5 rounded border border-border p-2.5">
+                  <span className="w-7 h-7 rounded bg-selected flex items-center justify-center flex-shrink-0"><Icon className="w-4 h-4 text-brand" aria-hidden="true" /></span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-text leading-snug">{tx(b.label)}</p>
+                    <p className="text-xs text-subtle mt-0.5">
+                      {b.personal ? t.personal : b.where}
+                      {b.issue && <> · <IssueLink issueKey={b.issue} className="hover:underline">{b.issue}</IssueLink></>}
+                      {b.code && <> · <a href={b.code} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">{t.seeCode}</a></>}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
-          <div className="mt-5 pt-4 border-t border-border">
-            <p className="text-xs font-semibold uppercase text-subtle mb-2">{t.commercial}</p>
-            <div className="grid grid-cols-2 gap-3">
-              {commercial.map((c, i) => (
-                <div key={i}>
-                  <p className="text-lg font-semibold text-text">{c.value}</p>
-                  <p className="text-xs text-subtle">{tx(c.label)}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </Card>
 
         <Card title={t.epicProgress} sub={t.epicProgressSub} action={<Link to="/timeline" className="text-sm text-brand hover:underline whitespace-nowrap">{t.viewTimeline}</Link>}>

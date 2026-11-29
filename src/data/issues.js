@@ -111,19 +111,19 @@ export const epics = [
     org: { pt: 'DIG-IN', en: 'DIG-IN' },
     dates: { pt: 'Jun 2025 - Presente', en: 'Jun 2025 - Present' },
     labels: ['Delivery', 'Requirements', 'Stakeholders'],
-    team: ['Tech (4)', 'Marketing (3)', 'Data (2)', 'Support'],
+    team: ['Tech', 'Marketing', 'Data', 'Support'],
     description: {
-      pt: ['SaaS de market intelligence para HoReCa, com cobertura na Europa e no Brasil. Lidero projetos de cliente desde o briefing até à entrega e defini requisitos e prioridades para as plataformas internas da equipa.'],
+      pt: ['SaaS de market intelligence para HoReCa, com cobertura na Europa e no Brasil. Giro projetos de cliente desde o briefing até à entrega e defini requisitos e prioridades para as plataformas internas da equipa.'],
       en: ['HoReCa market intelligence SaaS covering Europe and Brazil. I run client projects from brief to hand-off and defined requirements and priorities for the internal platforms my team runs on.'],
     },
     children: [
       { key: 'MR-19', type: 'story', status: 'inprogress', labels: ['Delivery', 'Requirements'],
-        title: { pt: 'Liderar projetos de cliente de ponta a ponta', en: 'Lead client projects end to end' },
+        title: { pt: 'Gerir projetos de cliente de ponta a ponta', en: 'Manage client projects end to end' },
         streams: { pt: ['Site e app', 'Comunicação', 'Dados & dashboards'], en: ['Website & app', 'Communication', 'Data & dashboards'] },
-        description: { pt: 'Lidero projetos de cliente de ponta a ponta em três frentes: desenvolvimento de site e app para um cliente pagante, pacotes de comunicação, e pedidos de dados e dashboards. Recolho as necessidades do cliente, defino requisitos e prioridades e passo à equipa certa.', en: 'Lead client projects end to end across three streams: website and app development for a paying client, communication packages, and data and dashboard requests. Capture client needs, define requirements and priorities, and hand over to the right team.' } },
+        description: { pt: 'Giro projetos de cliente de ponta a ponta em três frentes: desenvolvimento de site e app para um cliente pagante, pacotes de comunicação, e pedidos de dados e dashboards. Recolho as necessidades do cliente, defino requisitos e prioridades e passo à equipa certa.', en: 'Manage client projects end to end across three streams: website and app development for a paying client, communication packages, and data and dashboard requests. Capture client needs, define requirements and priorities, and hand over to the right team.' } },
       { key: 'MR-20', type: 'story', status: 'inprogress', labels: ['Delivery', 'Stakeholders'],
-        title: { pt: 'Coordenar a entrega entre equipas', en: 'Coordinate cross-functional delivery' },
-        description: { pt: 'Coordeno a entrega com tech (4 pessoas), marketing (3), dados (2) e suporte, conforme o projeto: pedidos, prazos, dependências e trade-offs.', en: 'Coordinate cross-functional delivery with tech (4 people), marketing (3), data (2) and support, depending on the project: requests, timelines, dependencies and trade-offs.' } },
+        title: { pt: 'Passar projetos às equipas e acompanhar a entrega', en: 'Hand projects to the teams and track delivery' },
+        description: { pt: 'Passo cada projeto à equipa certa (tech, marketing, dados ou suporte, conforme o projeto) e acompanho pedidos, prazos, dependências e trade-offs até à entrega.', en: 'Hand each project over to the right team (tech, marketing, data or support, depending on the project) and track requests, timelines, dependencies and trade-offs through to delivery.' } },
       { key: 'MR-21', type: 'task', status: 'inprogress', labels: ['Delivery'],
         title: { pt: 'Acompanhar execução, prazos e resultados', en: 'Track execution, deadlines and results' },
         description: { pt: 'Acompanho a execução no Airtable, no Asana e em ferramentas internas, a monitorizar prazos e resultados, e mantenho os clientes a par durante a entrega. Todos os prazos assumidos foram cumpridos; os projetos levaram a clientes fechados e retidos.', en: 'Track execution in Airtable, Asana and internal tools, monitoring deadlines and results, and keep clients updated through delivery. Every committed deadline met; projects led to closed and retained clients.' } },
@@ -153,8 +153,8 @@ export const findIssue = key => allIssues.find(i => i.key === key);
 // Summary stat cards (all from the CV).
 export const stats = [
   { value: '100%', label: { pt: 'dos prazos assumidos cumpridos', en: 'of committed deadlines met' }, source: 'MR-21', icon: 'check' },
-  { value: '4', label: { pt: 'equipas coordenadas: tech, marketing, dados e suporte', en: 'teams coordinated: tech, marketing, data and support' }, source: 'MR-20', icon: 'users' },
-  { value: '2', label: { pt: 'plataformas internas usadas por várias equipas', en: 'internal platforms used across multiple teams' }, source: 'MR-22 · MR-23', icon: 'layers' },
+  { value: '3', label: { pt: 'frentes de projetos de cliente: site e app, comunicação, dados', en: 'client project streams: website & app, communication, data' }, source: 'MR-19', icon: 'users' },
+  { value: '8', label: { pt: 'ferramentas e plataformas que construí', en: 'tools and platforms I have built' }, anchor: 'built', icon: 'layers' },
   { value: '17', label: { pt: 'meses de Associate a Manager', en: 'months from Associate to Manager' }, source: 'MR-18', icon: 'trend' },
 ];
 
@@ -165,11 +165,16 @@ export const commercial = [
   { value: '<1%', label: { pt: 'churn (Vodafone)', en: 'churn (Vodafone)' }, source: 'MR-14' },
 ];
 
-export const workload = [
-  { team: { pt: 'Tech', en: 'Tech' }, people: 4 },
-  { team: { pt: 'Marketing', en: 'Marketing' }, people: 3 },
-  { team: { pt: 'Dados', en: 'Data' }, people: 2 },
-  { team: { pt: 'Suporte', en: 'Support' }, people: null },
+// Everything built (from the sales CV list, plus the CRM, the business site and both CVs).
+export const built = [
+  { icon: 'bot', label: { pt: 'Agents', en: 'Agents' }, where: 'DIG-IN' },
+  { icon: 'workflow', label: { pt: 'Fluxos de trabalho automatizados', en: 'Automated workflows' }, where: 'DIG-IN' },
+  { icon: 'dashboard', label: { pt: 'Dashboards', en: 'Dashboards' }, where: 'DIG-IN' },
+  { icon: 'calendar', label: { pt: 'Planning hubs', en: 'Planning hubs' }, where: 'DIG-IN', issue: 'MR-22' },
+  { icon: 'crm', label: { pt: 'CRM interno (ajudei a construir)', en: 'Internal CRM (helped build)' }, where: 'DIG-IN', issue: 'MR-23' },
+  { icon: 'cv', label: { pt: 'Este CV interativo (e a versão comercial)', en: 'This interactive CV (and the sales edition)' }, personal: true, code: 'https://github.com/monicalcrocha/monica-rocha-cv-pm' },
+  { icon: 'wallet', label: { pt: 'Ferramenta de gestão financeira pessoal', en: 'Personal finance management tool' }, personal: true, code: 'https://github.com/monicalcrocha/financas-casa' },
+  { icon: 'globe', label: { pt: 'Site de apresentação para negócio próprio', en: 'Presentation website for my own business' }, personal: true, code: 'https://github.com/monicalcrocha/portfolio-ugc' },
 ];
 
 // Recent activity: only events with a known date.
@@ -183,8 +188,8 @@ export const activity = [
 ];
 
 export const skills = {
-  pt: ['Coordenação de projetos e entregas', 'Requisitos e priorização', 'Gestão de prazos e dependências', 'Gestão de stakeholders e clientes', 'Coordenação de equipas multidisciplinares', 'Desenho de processos e ferramentas internas', 'Coaching e apoio à equipa', 'Workflows com IA e automação'],
-  en: ['Project & Delivery Coordination', 'Requirements & Prioritisation', 'Timeline & Dependency Tracking', 'Stakeholder & Client Management', 'Cross-functional Team Coordination', 'Process & Internal Tool Design', 'Coaching & Team Support', 'AI-assisted Workflows & Automation'],
+  pt: ['Coordenação de projetos e entregas', 'Requisitos e priorização', 'Gestão de prazos e dependências', 'Gestão de stakeholders e clientes', 'Colaboração com equipas multidisciplinares', 'Desenho de processos e ferramentas internas', 'Coaching e apoio à equipa', 'Workflows com IA e automação'],
+  en: ['Project & Delivery Coordination', 'Requirements & Prioritisation', 'Timeline & Dependency Tracking', 'Stakeholder & Client Management', 'Cross-functional Collaboration', 'Process & Internal Tool Design', 'Coaching & Team Support', 'AI-assisted Workflows & Automation'],
 };
 
 export const languages = {

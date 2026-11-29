@@ -56,9 +56,9 @@ export function IssueLink({ issueKey, className = '', children, ...rest }) {
   return <Link to={`${pathname}?selectedIssue=${issueKey}`} className={className} {...rest}>{children ?? issueKey}</Link>;
 }
 
-export function Card({ title, sub, action, className = '', children }) {
+export function Card({ title, sub, action, className = '', id, children }) {
   return (
-    <section className={`bg-white border border-border rounded-lg p-5 ${className}`}>
+    <section id={id} className={`bg-white border border-border rounded-lg p-5 ${className}`}>
       {(title || action) && (
         <header className="flex items-start justify-between gap-3 mb-4">
           <div className="min-w-0">
