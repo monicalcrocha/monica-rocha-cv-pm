@@ -286,7 +286,7 @@ export const releases = [
 
 // Components = tools.
 export const components = [
-  { name: 'Project & Collaboration', tools: 'Jira, Asana, Trello, Slack' },
+  { name: 'Project & Collaboration', tools: 'Jira, Confluence, Asana, Trello, Slack' },
   { name: 'CRM & Data', tools: 'Airtable, Supabase, Salesforce, Zendesk, Excel, Looker Studio' },
   { name: 'Build & Automation', tools: { pt: 'Base44, Vercel, Claude Code; workflows com IA e prompt design', en: 'Base44, Vercel, Claude Code; AI-assisted workflows and prompt design' } },
   { name: 'Code & Delivery', tools: { pt: 'GitHub (código e controlo de versões)', en: 'GitHub (code and version control)' } },
