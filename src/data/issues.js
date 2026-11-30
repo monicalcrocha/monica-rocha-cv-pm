@@ -218,6 +218,7 @@ export const built = [
 
 // Recent activity: only events with a known date.
 export const activity = [
+  { date: { pt: 'Nov 2026', en: 'Nov 2026' }, text: { pt: 'concluiu o curso Atlassian: Manage your content in Confluence', en: 'completed the Atlassian course Manage your content in Confluence' }, link: '/releases' },
   { date: { pt: 'Nov 2026', en: 'Nov 2026' }, text: { pt: 'concluiu o curso Atlassian: Get started quickly with Jira', en: 'completed the Atlassian course Get started quickly with Jira' }, link: '/releases' },
   { date: { pt: 'Jun 2025', en: 'Jun 2025' }, key: 'MR-6', text: { pt: 'criou', en: 'created' } },
   { date: { pt: 'Jun 2025', en: 'Jun 2025' }, key: 'MR-18', text: { pt: 'concluiu', en: 'completed' } },
@@ -247,8 +248,11 @@ export const sprint = [
 
 // Releases = education & certifications.
 export const releases = [
-  { name: 'Atlassian', status: 'released', date: { pt: '29 nov 2026', en: '29 Nov 2026' },
-    items: [{ title: 'Get started quickly with Jira', url: '/files/GetStartedQuicklyWithJira.pdf' }] },
+  { name: 'Atlassian', status: 'released', date: { pt: '30 nov 2026', en: '30 Nov 2026' },
+    items: [
+      { title: 'Get started quickly with Jira', url: '/files/GetStartedQuicklyWithJira.pdf' },
+      { title: 'Manage your content in Confluence', url: '/files/ManageYourContentInConfluence.pdf' },
+    ] },
   { name: 'Anthropic', status: 'released',
     items: [
       { title: 'AI Fluency: Framework & Foundations', url: '/files/AIFluency-FrameworkFoundations.jpg' },
